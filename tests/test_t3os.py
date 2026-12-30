@@ -609,6 +609,13 @@ class DoctorTests(unittest.TestCase):
         self.assertEqual(clean("'/home/octocat/Code/secret/a.py' and ~/.t3/worktrees/secret/x, ~/.t3/userdata"),
                          "'~/Code/[redacted]' and ~/.t3/worktrees/[redacted], ~/.t3/userdata")
 
+    def test_mask_hides_the_projects_and_chats_in_the_folder_of_t3_code(self):
+        clean = doctor.masker("box", {"attic"}, "octocat")
+        self.assertEqual(clean("/home/octocat/.t3/projects/my-shop/app.ts:3, '~/.t3/scratch/2026-12-30-fix-my-tax-00e72a02/x.py'"),
+                         "~/.t3/projects/[redacted]:3, '~/.t3/scratch/[redacted]'")
+        plain = "~/.t3/projects ~/.t3/userdata/logs/boot-service.log ~/.t3/runtime/versions/0.1.18/t3"
+        self.assertEqual(clean(plain), plain)
+
     def test_mask_hides_the_folder_names_of_claude_code(self):
         clean = doctor.masker("box", {"attic"}, "octocat")
         self.assertEqual(clean("/tmp/claude-1000/-home-octocat-Code-my-shop/tasks/a.output"),
