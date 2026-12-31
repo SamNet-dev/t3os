@@ -19,4 +19,8 @@ case "$screen $*" in
       set -- "--user-data-dir=$space/chrome" --no-first-run --no-default-browser-check --password-store=basic "$@"
     fi ;;
 esac
+
+# Xvnc cannot tell the refresh rate. Chrome asks for it at every frame of an animation or a video,
+# and each time two errors go to the journal, 125 lines a second. So Mesa hides that function here.
+export glx_extension_override=-GLX_OML_sync_control
 exec /usr/bin/google-chrome-stable "$@"
